@@ -19,6 +19,12 @@ class Producto:
     def valor_en_stock(self):
         return self.stock * self.precio_unitario
 
+    def comprar(self, cantidad):
+            if cantidad > self.stock:
+                return False
+            self.stock -= cantidad
+            return True
+
 class Almacen:
     def __init__(self):
         self.productos = []
@@ -37,13 +43,3 @@ class Almacen:
 
     def valor_total_inventario(self):
         return sum(p.valor_en_stock() for p in self.productos)
-
-
-almacen = Almacen()
-almacen_banzer = Almacen()
-
-almacen.agregar_productos(Producto("Harina",120,50,3))
-almacen.agregar_productos(Producto("Salchicha",30,50,8))
-almacen_banzer.agregar_productos(Producto("Hamburguesa",60,10,35))
-
-print(almacen.productos_a_reponer())
