@@ -1,6 +1,6 @@
 //Api lista de Paises
 
-const Api_Url = "https://restcountries.com/v2/all";
+const Api_Url = "https://restcountries.com/v3.1/all?fields=name,cca3";
 
 const xhi = new XMLHttpRequest();
 
@@ -9,7 +9,7 @@ function onRequestHandler() {
     const data = JSON.parse(this.response);
     
     var HTMLResponse = document.querySelector("#paises");
-    const tpl = data.map((country) => `<option value="${country.alpha3Code}">${country.name}</option>)`);
+    const tpl = data.map((country) => `<option value="${country.cca3}">${country.name.common}</option>`);
     HTMLResponse.innerHTML = `
     <label for="paises">Paises: </label> 
     <select name="paises" id="paises" class="select"> ${tpl} </select>`
@@ -24,13 +24,9 @@ xhi.send();
 
 var map = L.map('map').setView([-17.7828485, -63.1799372], 13);
 
-L.tileLayer('https://api.mapbox.com/styles/v1/{id}/tiles/{z}/{x}/{y}?access_token={accessToken}', {
-    attribution: 'Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, Imagery © <a href="https://www.mapbox.com/">Mapbox</a>',
-    maxZoom: 18,
-    id: 'mapbox/streets-v11',
-    tileSize: 512,
-    zoomOffset: -1,
-    accessToken: 'pk.eyJ1IjoiYXVndXN0b3JvbWFubyIsImEiOiJjbDJ3OWRraDgwZGpiM2pxY2o1MG9zdzJ6In0.Al9P9x2CZfKE3luFOaMdEg'
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    maxZoom: 19
 }).addTo(map);
 
 //Codigo para mostrar datos en cosola 
